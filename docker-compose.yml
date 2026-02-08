@@ -1,0 +1,77 @@
+version: "3.9"
+services:
+  discovery:
+    build: ./discovery-server
+    container_name: discovery
+    ports: ["8761:8761"]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8761"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    networks: [micro-net]
+
+  config-server:
+    build: ./config-server
+    container_name: config-server
+    depends_on:
+      discovery:
+        condition: service_healthy
+    environment:
+      - SPRING_PROFILES_ACTIVE=native
+    volumes:
+      - ./config-repo:/config-repo
+    ports: ["8888:8888"]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8888/actuator/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 40
+    restart: unless-stopped
+    networks: [micro-net]
+
+  api-gateway:
+    build: ./api-gateway
+    container_name: api-gateway
+    depends_on:
+      config-server:
+        condition: service_healthy
+    ports: ["8080:8080"]   # mets "8081:8081" si 8080 est pris
+    restart: unless-stopped
+    networks: [micro-net]
+
+  products-service:
+    build: ./products-service
+    container_name: products-service
+    depends_on:
+      config-server:
+        condition: service_healthy
+    restart: unless-stopped
+    networks: [micro-net]
+
+  customers-service:
+    build: ./customers-service
+    container_name: customers-service
+    depends_on:
+      config-server:
+        condition: service_healthy
+    restart: unless-stopped
+    networks: [micro-net]
+
+  orders-service:
+    build: ./orders-service
+    container_name: orders-service
+    depends_on:
+      config-server:
+        condition: service_healthy
+      products-service:
+        condition: service_started
+      customers-service:
+        condition: service_started
+    restart: unless-stopped
+    networks: [micro-net]
+
+networks:
+  micro-net:
+    driver: bridge

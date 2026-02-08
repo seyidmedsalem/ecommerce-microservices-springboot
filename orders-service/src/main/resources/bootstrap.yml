@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: orders-service     # <-- pas de chevrons, pas d'espaces
+  cloud:
+    config:
+      uri: http://config-server:8888
+      fail-fast: true
+      retry:
+        enabled: true
+        initial-interval: 1000
+        max-attempts: 20
+        max-interval: 5000
+        multiplier: 1.5
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://discovery:8761/eureka

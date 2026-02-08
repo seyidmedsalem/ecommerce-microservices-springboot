@@ -1,0 +1,41 @@
+server:
+  port: 8080
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: products-route
+          uri: lb://products-service
+          predicates:
+            - Path=/products-service/**
+          filters:
+            - StripPrefix=1
+
+        - id: customers-route
+          uri: lb://customers-service
+          predicates:
+            - Path=/customers-service/**
+          filters:
+            - StripPrefix=1
+
+        - id: orders-route
+          uri: lb://orders-service
+          predicates:
+            - Path=/orders-service/**
+          filters:
+            - StripPrefix=1
+
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+  endpoint:
+    gateway:
+      enabled: true
