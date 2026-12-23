@@ -1,12 +1,18 @@
 package com.seyid.microapp.customer;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 
 @Entity
 public class Customer {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @NotBlank(message = "Le nom est obligatoire")
     private String name;
+    @NotBlank(message = "L'e-mail est obligatoire")
+    @Email(message = "E-mail invalide")
+    @Column(unique = true)
     private String email;
 
     public Customer() {}

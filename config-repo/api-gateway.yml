@@ -8,28 +8,36 @@ spring:
         - id: products-route
           uri: lb://products-service
           predicates:
-            - Path=/products-service/**
+            - Path=/products-service/api/**,/products-service/v3/api-docs/**
           filters:
             - StripPrefix=1
 
         - id: customers-route
           uri: lb://customers-service
           predicates:
-            - Path=/customers-service/**
+            - Path=/customers-service/api/**,/customers-service/v3/api-docs/**
           filters:
             - StripPrefix=1
 
         - id: orders-route
           uri: lb://orders-service
           predicates:
-            - Path=/orders-service/**
+            - Path=/orders-service/api/**,/orders-service/v3/api-docs/**
           filters:
             - StripPrefix=1
 
-      discovery:
-        locator:
-          enabled: true
-          lower-case-service-id: true
+      # Pas de "discovery locator" : seules les routes ci-dessus sont publiques,
+      # les endpoints /internal/** des services restent inaccessibles de l'extérieur.
+
+springdoc:
+  swagger-ui:
+    urls:
+      - name: products
+        url: /products-service/v3/api-docs
+      - name: customers
+        url: /customers-service/v3/api-docs
+      - name: orders
+        url: /orders-service/v3/api-docs
 
 management:
   endpoints:

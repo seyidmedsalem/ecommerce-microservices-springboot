@@ -1,0 +1,19 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <!-- Agrégateur : permet de compiler et tester tous les modules avec un seul "mvn verify".
+         Chaque module reste autonome (son Dockerfile n'a besoin que de son propre dossier). -->
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>com.seyid.microapp</groupId>
+    <artifactId>ecommerce-microservices</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>discovery-server</module>
+        <module>config-server</module>
+        <module>api-gateway</module>
+        <module>products-service</module>
+        <module>customers-service</module>
+        <module>orders-service</module>
+    </modules>
+</project>
