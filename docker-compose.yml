@@ -1,4 +1,3 @@
-version: "3.9"
 services:
   discovery:
     build: ./discovery-server
@@ -20,6 +19,8 @@ services:
         condition: service_healthy
     environment:
       - SPRING_PROFILES_ACTIVE=native
+      - CONFIG_REPO=file:/config-repo
+      - EUREKA_URL=http://discovery:8761/eureka
     volumes:
       - ./config-repo:/config-repo
     ports: ["8888:8888"]
@@ -34,6 +35,9 @@ services:
   api-gateway:
     build: ./api-gateway
     container_name: api-gateway
+    environment:
+      - CONFIG_SERVER_URL=http://config-server:8888
+      - EUREKA_URL=http://discovery:8761/eureka
     depends_on:
       config-server:
         condition: service_healthy
@@ -44,6 +48,9 @@ services:
   products-service:
     build: ./products-service
     container_name: products-service
+    environment:
+      - CONFIG_SERVER_URL=http://config-server:8888
+      - EUREKA_URL=http://discovery:8761/eureka
     depends_on:
       config-server:
         condition: service_healthy
@@ -53,6 +60,9 @@ services:
   customers-service:
     build: ./customers-service
     container_name: customers-service
+    environment:
+      - CONFIG_SERVER_URL=http://config-server:8888
+      - EUREKA_URL=http://discovery:8761/eureka
     depends_on:
       config-server:
         condition: service_healthy
@@ -62,6 +72,9 @@ services:
   orders-service:
     build: ./orders-service
     container_name: orders-service
+    environment:
+      - CONFIG_SERVER_URL=http://config-server:8888
+      - EUREKA_URL=http://discovery:8761/eureka
     depends_on:
       config-server:
         condition: service_healthy

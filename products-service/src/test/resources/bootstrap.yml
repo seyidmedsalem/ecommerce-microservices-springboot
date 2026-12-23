@@ -1,0 +1,10 @@
+# Remplace le bootstrap.yml principal : les tests tournent sans config-server ni Eureka.
+spring:
+  application:
+    name: products-service
+  cloud:
+    config:
+      enabled: false
+eureka:
+  client:
+    enabled: false

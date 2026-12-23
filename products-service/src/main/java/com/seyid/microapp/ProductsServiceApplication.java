@@ -22,8 +22,8 @@ public class ProductsServiceApplication {
     CommandLineRunner init(ProductRepository repo){
         return args -> {
             if(repo.count() == 0){
-                repo.save(new Product(null, "Laptop", new BigDecimal("1200")));
-                repo.save(new Product(null, "Phone", new BigDecimal("600")));
+                repo.save(new Product("Laptop", "Informatique", new BigDecimal("1200"), 10));
+                repo.save(new Product("Phone", "Téléphonie", new BigDecimal("600"), 25));
             }
         };
     }
